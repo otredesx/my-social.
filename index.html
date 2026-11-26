@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MY SOCIAL">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>MY SOCIAL</title>
+<style>
+:root{--bg:#fafafa;--paper:#fff;--ink:#171717;--muted:#777;--line:#e9e9ed;--accent:#262626;--soft:#f3f3f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:82px}
+header{height:58px;background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 16px;backdrop-filter:blur(14px)}
+.logo{font-weight:900;font-size:20px;letter-spacing:-1px}.symbol{width:29px;height:29px;vertical-align:middle;margin-right:7px}
+.pill{font-size:10px;background:#eef8ef;color:#28763a;padding:6px 9px;border-radius:20px;font-weight:800}
+main{max-width:620px;margin:auto;padding:14px}.screen{display:none}.screen.active{display:block}
+h1{font-size:25px;letter-spacing:-.8px;margin:8px 0}h2{font-size:18px;margin:8px 0 12px}
+.sub{color:var(--muted);font-size:13px;line-height:1.45}
+.networks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.network{border:1px solid var(--line);border-radius:18px;background:white;padding:17px 8px;text-align:center;box-shadow:0 5px 20px #00000006}
+.network .nicon{font-size:27px;display:block;margin-bottom:8px}.network strong{font-size:13px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 5px 20px #00000005}
+.btn{border:0;border-radius:12px;background:#171717;color:white;padding:12px 15px;font-weight:750}.btn.light{background:#f1f1f3;color:#222}.btn.outline{background:white;color:#222;border:1px solid var(--line)}
+.btn.full{width:100%}.btn.small{padding:8px 10px;font-size:12px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dedee3;border-radius:11px;background:white;font:inherit;margin:6px 0 12px;outline-color:#555}
+label{font-size:12px;font-weight:750}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0f0f0,#d8d8dc);font-size:20px;flex-shrink:0}
+.tabs{display:flex;gap:7px;margin:15px 0}.tab{flex:1;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 4px;font-weight:750;font-size:12px}.tab.active{background:#171717;color:#fff}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.bottom button{border:0;background:none;font-size:11px;color:#555;font-weight:700}.bottom span{display:block;font-size:20px;margin-bottom:2px}
+.post{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0}.post p{font-size:14px;line-height:1.5;white-space:pre-wrap}.media{height:150px;border-radius:13px;background:linear-gradient(135deg,#eee,#fafafa);display:grid;place-items:center;font-size:38px;margin:10px 0}
+.meta{font-size:11px;color:#888}.actions{display:flex;gap:15px;flex-wrap:wrap}.actions button{border:0;background:none;padding:5px 0;font-size:13px;color:#555}
+.listitem{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border:0}
+.empty{text-align:center;color:#888;padding:25px 12px;font-size:13px}.notice{background:#f4f4f5;border-radius:12px;padding:11px;font-size:11px;color:#666;line-height:1.45}
+.hidden{display:none!important}.back{margin:8px 0 15px}
+dialog{border:0;border-radius:20px;padding:20px;width:min(92%,480px);box-shadow:0 20px 70px #0005}dialog::backdrop{background:#1118}
+</style>
+</head>
+<body>
+<header><div class="logo"><img class="symbol" src="icon.svg" alt="">MY SOCIAL</div><span class="pill">● MODO PRIVADO</span></header>
+<main>
+<section id="home" class="screen active">
+ <h1>Tu universo social.</h1><p class="sub">Tres redes simuladas. Tus cuentas, tus personajes y tus reglas.</p>
+ <div class="networks">
+  <button class="network" data-open="instagram"><span class="nicon">◎</span><strong>Instagram</strong></button>
+  <button class="network" data-open="tiktok"><span class="nicon">♫</span><strong>TikTok</strong></button>
+  <button class="network" data-open="x"><span class="nicon">𝕏</span><strong>X</strong></button>
+ </div>
+ <div class="card"><div class="row between"><strong>Tu espacio creativo</strong><span>✦</span></div><p class="sub">Crea distintas cuentas, inventa personajes y publica contenido ficticio. No se envía nada a redes reales.</p><button class="btn full" id="charactersBtn">Gestionar personajes</button></div>
+ <div class="notice">Todo se guarda en este dispositivo. Para conservarlo, exporta copias de seguridad desde Ajustes. El bloqueo de cuenta es simulado, no cifra tus datos.</div>
+</section>
+
+<section id="network" class="screen">
+ <button class="btn light small back" id="goHome">← Volver</button>
+ <div class="row between"><div><div class="meta">RED SOCIAL SIMULADA</div><h1 id="networkTitle">Instagram</h1></div><button class="btn small" id="addAccount">＋ Cuenta</button></div>
+ <div id="accountPicker" class="card"></div>
+ <div id="loginBox" class="card hidden">
+  <h2>Entrar en tu cuenta</h2><label>Usuario</label><input id="loginUser" autocomplete="off"><label>Contraseña ficticia (opcional)</label><input id="loginPass" type="password" autocomplete="off"><button class="btn full" id="loginBtn">Entrar</button>
+  <p class="meta">La contraseña solo simula el inicio de sesión y no protege ni cifra el almacenamiento del dispositivo.</p>
+ </div>
+ <div id="socialArea" class="hidden">
+  <div class="tabs"><button class="tab active" data-tab="feed">Inicio</button><button class="tab" data-tab="profile">Perfil</button><button class="tab" data-tab="people">Personajes</button></div>
+  <div id="feedTab"></div><div id="profileTab" class="hidden"></div><div id="peopleTab" class="hidden"></div>
+  <button class="btn full" id="composeBtn">＋ Crear publicación</button>
+ </div>
+</section>
+
+<section id="characters" class="screen">
+ <button class="btn light small back" id="charactersBack">← Volver</button><h1>Personajes</h1><p class="sub">Crea perfiles ficticios para que formen parte de tu simulación.</p>
+ <div class="card"><label>Nombre</label><input id="charName" placeholder="Ej. Alex Rivera"><label>@usuario</label><input id="charHandle" placeholder="@alexrivera"><label>Biografía</label><textarea id="charBio" rows="2" placeholder="Una pequeña descripción"></textarea><label>Emoji de perfil</label><input id="charEmoji" maxlength="4" placeholder="🌙"><button class="btn full" id="createCharacter">Crear personaje</button></div>
+ <div id="characterList" class="card"></div>
+</section>
+
+<section id="settings" class="screen">
+ <h1>Ajustes</h1><div class="card"><h2>Datos y privacidad</h2><p class="sub">Los datos viven en el almacenamiento de este navegador en tu iPhone.</p><button class="btn full" id="exportBtn">Exportar copia de seguridad</button><label style="display:block;margin-top:14px">Importar copia</label><input type="file" id="importFile" accept="application/json"><button class="btn light full" id="resetBtn">Borrar todos los datos</button></div>
+ <div class="notice">Para una privacidad más fuerte, protege tu iPhone con código y no compartas archivos de copia. Los datos locales del navegador no están cifrados por esta app.</div>
+</section>
+</main>
+<nav class="bottom"><button data-screen="home"><span>⌂</span>Inicio</button><button data-screen="characters"><span>♙</span>Personajes</button><button data-screen="settings"><span>⚙</span>Ajustes</button></nav>
+
+<dialog id="accountDialog"><h2 id="accountDialogTitle">Crear cuenta</h2><label>Nombre visible</label><input id="accName" placeholder="Mi perfil"><label>Nombre de usuario</label><input id="accHandle" placeholder="@usuario"><label>Contraseña ficticia (opcional)</label><input id="accPassword" type="password"><label>Biografía</label><textarea id="accBio" rows="2"></textarea><div class="row"><button class="btn full" id="saveAccount">Guardar</button><button class="btn light" id="cancelAccount">Cancelar</button></div></dialog>
+<dialog id="postDialog"><h2>Nueva publicación</h2><label>Texto</label><textarea id="postText" rows="4" placeholder="¿Qué quieres compartir?"></textarea><label>Detalle visual</label><select id="postEmoji"><option>✨</option><option>📸</option><option>🎬</option><option>🌸</option><option>☁️</option><option>🪩</option></select><div class="row"><button class="btn full" id="publishBtn">Publicar</button><button class="btn light" id="cancelPost">Cancelar</button></div></dialog>
+<dialog id="commentDialog"><h2>Comentarios</h2><div id="commentsList"></div><label>Añadir comentario</label><input id="commentText" placeholder="Escribe un comentario"><button class="btn full" id="sendComment">Añadir</button><button class="btn light full" id="closeComments" style="margin-top:8px">Cerrar</button></dialog>
+<script src="app.js"></script>
+</body></html>

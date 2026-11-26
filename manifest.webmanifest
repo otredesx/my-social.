@@ -1,0 +1,18 @@
+{
+  "name": "MY SOCIAL",
+  "short_name": "MY SOCIAL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#ffffff",
+  "description": "Tu simulador privado de redes sociales, con funcionamiento offline.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

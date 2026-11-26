@@ -1,0 +1,24 @@
+MY SOCIAL — paquete PWA inicial
+
+CONTENIDO
+- index.html: interfaz de la app
+- app.js: cuentas, personajes, publicaciones, comentarios y datos locales
+- manifest.webmanifest: configuración de instalación
+- sw.js: caché para funcionamiento offline
+- icon.svg: símbolo de MY SOCIAL
+
+INSTALACIÓN EN IPHONE
+1. Este paquete debe publicarse primero en un alojamiento HTTPS estático de confianza.
+2. Abre la dirección HTTPS en Safari mientras tienes conexión.
+3. Espera a que cargue y se registre el service worker.
+4. Pulsa Compartir > Añadir a pantalla de inicio.
+5. Abre MY SOCIAL una vez desde el icono con conexión para que se almacene la app shell.
+6. Después podrás probarla en modo avión.
+
+IMPORTANTE
+- Una PWA no se instala directamente desde un ZIP ni desde un archivo HTML local.
+- iOS requiere un origen HTTPS para registrar el service worker y ofrecer el modo offline fiable.
+- Los datos se guardan en localStorage del navegador/app. No hay servidor de datos ni sincronización.
+- Las contraseñas son solo una simulación visual: NO son seguridad real y no cifran los datos.
+- No borres los datos del sitio ni desinstales la app sin exportar antes una copia.
+- Este es un prototipo inicial; comprueba el comportamiento en tu iPhone antes de guardar datos importantes.
